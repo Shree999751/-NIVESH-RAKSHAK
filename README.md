@@ -142,6 +142,13 @@ An institutional directive repository curating authentic investor protection com
 
 ---
 
+## Author and Project Lead
+* **Lead Developer and Sole Contributor**: Shree999751 ([@Shree999751](https://github.com/Shree999751))
+* **Contact**: sjshreyansh2004@gmail.com
+* **Submission**: CDSL Ideathon (Second Edition) - Investor Awareness and Cyber Defense
+
+---
+
 ## Regulatory and Statutory References
 
 * **Central Depository Services (India) Limited (CDSL)**: Depository regulations, BO ID structures, and Investor Protection Fund guidelines ([cdslindia.com](https://www.cdslindia.com)).
