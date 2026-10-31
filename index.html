@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIVESH RAKSHAK - CDSL Investor Cyber & Financial Defense</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body class="min-h-dvh flex flex-col items-center justify-start p-4">
+
+    <canvas id="particle-canvas"></canvas>
+    <div class="hud-corner hud-top-left"></div>
+    <div class="hud-corner hud-top-right"></div>
+    <div class="hud-corner hud-bottom-left"></div>
+    <div class="hud-corner hud-bottom-right"></div>
+
+    <div id="loading-overlay" class="fixed inset-0 bg-slate-950 z-50 flex items-center justify-center animate-fade-in">
+        <div class="card rounded-2xl p-8 md:p-12 text-center text-white w-full max-w-md">
+            <h2 class="font-chakra text-3xl text-cyan-300 mt-6 mb-6" data-lang-key="connecting">CONNECTING TO NIVESH RAKSHAK...</h2>
+            <div id="boot-sequence" class="loading-boot-sequence space-y-2 h-40"></div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-40 hidden animate-fade-in" aria-modal="true" role="dialog">
+        <div class="card rounded-2xl p-8 md:p-12 text-center text-white max-w-md w-full">
+            <i class="fa-solid fa-shield-halved text-6xl text-cyan-400 mb-6"></i>
+            <h1 class="font-chakra text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 mb-4" data-lang-key="welcome">Welcome to NIVESH RAKSHAK</h1>
+            <p class="text-lg text-gray-300 mb-8" data-lang-key="enterNamePrompt">Please enter your investor handle to begin.</p>
+            <div class="space-y-6">
+                <div>
+                    <label for="username-input" class="block text-sm font-medium text-gray-300 mb-2 text-left font-chakra" data-lang-key="callsign">Your Name / आपका नाम:</label>
+                    <input type="text" id="username-input" class="w-full tech-input" placeholder="e.g., InvestorShield">
+                </div>
+                <button id="login-btn" class="w-full btn-primary !mt-8" data-lang-key="engage">Engage</button>
+            </div>
+        </div>
+    </div>
+
+    <main id="app" class="w-full max-w-6xl my-auto z-10 space-y-8 hidden">
+        
+        <header class="site-header">
+            <div class="flex items-center">
+                <i class="fas fa-shield-halved site-logo"></i>
+                <div>
+                    <h1 class="site-title">NIVESH RAKSHAK</h1>
+                    <span class="text-xs text-cyan-400/80 font-chakra tracking-widest block uppercase">CDSL Investor Awareness & Cyber Defense</span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <select id="lang-select" class="tech-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+                <div id="user-info" class="flex items-center gap-4">
+                    <span id="username-display" class="font-chakra text-lg text-cyan-300"></span>
+                    <button id="logout-btn" class="logout-btn" aria-label="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <h2 id="welcome-msg" class="font-chakra text-3xl md:text-4xl font-bold text-white text-center md:text-left"></h2>
+
+        <!-- RECENTLY PLAYED SECTION -->
+        <section id="recent-section" class="w-full hidden">
+            <h3 id="recent-title" class="font-chakra text-2xl text-cyan-300 mb-4 uppercase tracking-widest" data-lang-key="recent">Recently Played</h3>
+            <div id="recent-container" class="flex gap-4 overflow-x-auto pb-4"></div>
+        </section>
+
+        <!-- PERSONA FILTER & MODULES SECTION -->
+        <section class="w-full">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h3 id="modules-title" class="font-chakra text-2xl text-cyan-300 uppercase tracking-widest" data-lang-key="modules">Defense Modules</h3>
+                    <p class="text-xs text-gray-400 font-mono mt-0.5" id="modules-subtitle">Tailored for Students, First-Time Investors, and Senior Citizens</p>
+                </div>
+                <!-- Persona Filters -->
+                <div class="flex flex-wrap gap-2" id="persona-filters">
+                    <button class="persona-filter-btn active" data-filter="all">
+                        <span data-lang-key="filterAll">All Modules</span>
+                    </button>
+                    <button class="persona-filter-btn" data-filter="students">
+                        <i class="fas fa-graduation-cap mr-1 text-purple-400"></i> <span data-lang-key="filterStudents">Students</span>
+                    </button>
+                    <button class="persona-filter-btn" data-filter="investors">
+                        <i class="fas fa-chart-line mr-1 text-blue-400"></i> <span data-lang-key="filterInvestors">First-Time Investors</span>
+                    </button>
+                    <button class="persona-filter-btn" data-filter="seniors">
+                        <i class="fas fa-hands-holding mr-1 text-amber-400"></i> <span data-lang-key="filterSeniors">Senior Citizens</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6 MODULES GRID -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="modules-grid">
+                
+                <!-- 1. SCAM CALL SIMULATOR -->
+                <a href="scam_call.html" class="game-card" data-game-id="call" data-audiences="all students investors seniors" data-game-name-en="The Scammer's Call" data-game-name-hi="स्कैम कॉल सिमुलेटर">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="audience-tag audience-tag-all">All Audiences</span>
+                        <div id="played-call" class="played-badge hidden" data-lang-key="played">Played</div>
+                    </div>
+                    <div class="card-icon"><i class="fas fa-phone-volume"></i></div>
+                    <h4 id="game-title-call" data-lang-key="gameTitleCall">The Scammer's Call</h4>
+                    <p id="game-desc-call" data-lang-key="gameDescCall">Interactive voice call simulator exposing Demat T-PIN theft, fake pre-IPO syndicates & Digital Arrest extortion.</p>
+                </a>
+                
+                <!-- 2. CDSL INVESTOR SHIELD QUIZ -->
+                <a href="multilingual_quiz.html" class="game-card" data-game-id="quiz" data-audiences="all students investors seniors" data-game-name-en="Investor Shield Quiz" data-game-name-hi="इन्वेस्टर शील्ड क्विज">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="audience-tag audience-tag-all">Certified Shield</span>
+                        <div id="played-quiz" class="played-badge hidden" data-lang-key="played">Played</div>
+                    </div>
+                    <div class="card-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h4 id="game-title-quiz" data-lang-key="gameTitleQuiz">CDSL Investor Shield Quiz</h4>
+                    <p id="game-desc-quiz" data-lang-key="gameDescQuiz">Test your securities market cyber defense across 10 authentic scenarios and earn your verified Shield Badge.</p>
+                </a>
+                
+                <!-- 3. CYBER RAKSHAK VIDEO LEARNING -->
+                <a href="cyber_rakshak/index.html" class="game-card" data-game-id="video" data-audiences="all students investors seniors" data-game-name-en="CyberRakshak Cases" data-game-name-hi="साइबर रक्षक वीडियो केस">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="audience-tag audience-tag-investors">Interactive Cases</span>
+                    </div>
+                    <div class="card-icon"><i class="fas fa-video"></i></div>
+                    <h4 id="game-title-video" data-lang-key="gameTitleVideo">CyberRakshak Video Cases</h4>
+                    <p id="game-desc-video" data-lang-key="gameDescVideo">Watch 9 scenario-based interactive cases covering Demat KYC, unlisted IPOs, deepfake finfluencers & more.</p>
+                </a>
+                
+                <!-- 4. JAGRUKTA FLASHCARDS -->
+                <a href="jagrukta_cards/index.html" class="game-card" data-game-id="cards" data-audiences="all students investors seniors" data-game-name-en="Jagrukta Cards" data-game-name-hi="जागरूकता फ्लैशकार्ड्स">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="audience-tag audience-tag-all">Audio Narration</span>
+                    </div>
+                    <div class="card-icon"><i class="fas fa-clone"></i></div>
+                    <h4 id="game-title-cards" data-lang-key="gameTitleCards">Jagrukta Flashcards</h4>
+                    <p id="game-desc-cards" data-lang-key="gameDescCards">15 bilingual micro-learning cards with audio narration covering CDSL CAS, Demat T-PIN, and SEBI rules.</p>
+                </a>
+
+                <!-- 5. CDSL SCAM RADAR & AI BOT -->
+                <a href="scam_radar.html" class="game-card" data-game-id="analyzer" data-audiences="all students investors" data-game-name-en="Scam Radar & AI Bot" data-game-name-hi="स्कैम रडार एवं एआई बॉट">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="audience-tag audience-tag-students">Vision AI & OCR</span>
+                    </div>
+                    <div class="card-icon"><i class="fas fa-radar"></i></div>
+                    <h4 id="game-title-analyzer" data-lang-key="gameTitleAnalyzer">CDSL Scam Radar & AI Bot</h4>
+                    <p id="game-desc-analyzer" data-lang-key="gameDescAnalyzer">Scan text or upload screenshots of suspicious stock tips, WhatsApp chats & Demat alerts for instant AI threat scoring.</p>
+                </a>
+
+                <!-- 6. REGULATORY DEFENSE VIDEO ARCHIVE (CDSL, SEBI, RBI, MHA) -->
+                <a href="seekh_library.html" class="game-card" data-game-id="seekh" data-audiences="all students investors seniors" data-game-name-en="Regulatory Video Archive" data-game-name-hi="नियामक वीडियो अभिलेखागार">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="audience-tag audience-tag-all">Official Directives</span>
+                    </div>
+                    <div class="card-icon"><i class="fas fa-building-columns text-cyan-400"></i></div>
+                    <h4 id="game-title-seekh" data-lang-key="gameTitleSeekh">Regulatory Video Archive</h4>
+                    <p id="game-desc-seekh" data-lang-key="gameDescSeekh">Official directives from CDSL, SEBI, RBI & MHA featuring 1930 emergency reporting protocols for financial fraud victims.</p>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full text-center p-4 mt-8 z-10">
+        <p class="font-chakra text-sm text-cyan-500/60 tracking-widest">
+            NIVESH RAKSHAK :: CDSL INVESTOR EDUCATION & CYBER DEFENSE v4.0
+        </p>
+    </footer>
+
+    <script type="module" src="app1.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚡ निवेश रक्षक - वीडियो केस स्टडीज ⚡</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Start Screen -->
+  <div id="start-screen" class="screen">
+    <button class="app-home-btn" onclick="window.location.href='../index.html'">
+        ← ऐप होम पर जाएं
+    </button>
+    
+    <div class="start-content">
+      <div class="game-logo">🛡️</div>
+      <h1 class="game-title">निवेश रक्षक वीडियो केस स्टडीज</h1>
+      <p class="game-description">
+        यह इंटरैक्टिव वीडियो मॉड्यूल आपको भारतीय प्रतिभूति बाजार (Securities Market) और डीमैट से जुड़ी प्रमुख वित्तीय धोखाधड़ी के 9 वास्तविक परिदृश्यों से अवगत कराता है। 
+        प्रत्येक केस में आपको एक वास्तविक वीडियो स्थिति दिखाई जाएगी और आपको सही निर्णय लेकर अपनी संपत्ति व डिजिटल सुरक्षा की रक्षा करनी होगी।
+      </p>
+      
+      <!-- Scenarios List -->
+      <div class="scenarios-list">
+        <h3>इस मॉड्यूल में शामिल 9 प्रमुख वित्तीय एवं प्रतिभूति केस:</h3>
+        <ul>
+          <li>डीमैट टी-पिन व ओटीपी कॉल (Demat T-PIN & OTP)</li>
+          <li>डिजिटल अरेस्ट एवं पोर्टफोलियो जब्ती (Digital Arrest of Investors)</li>
+          <li>डीमैट-आधार ई-केवाईसी सत्यापन (Demat Aadhaar Fraud)</li>
+          <li>इमरजेंसी स्टॉक इन्वेस्टमेंट कॉल (Impersonation Call)</li>
+          <li>अवैध ट्रेडिंग ऐप / डब्बा ऐप घोटाला (Fake Trading / AnyDesk Scam)</li>
+          <li>सरकारी गारंटीड रिटर्न योजना घोटाला (Fake Guaranteed Scheme)</li>
+          <li>फर्जी प्री-आईपीओ / लॉटरी अलॉटमेंट (Fake Pre-IPO Scam)</li>
+          <li>डीपफेक स्टॉक सिफारिश फ्रॉड (AI Deepfake Celebrity Scam)</li>
+          <li>रोमांस एवं फर्जी विदेशी फॉरेक्स/क्रिप्टो (Pig Butchering Scam)</li>
+        </ul>
+      </div>
+      
+      <button id="start-btn" class="btn-primary">
+        <i class="fas fa-play"></i> केस स्टडीज शुरू करें
+      </button>
+    </div>
+  </div>
+
+  <!-- Game Container -->
+  <div id="game-container" class="screen hidden">
+    <!-- Game Header with Progress and Controls -->
+    <div class="game-header">
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div id="progress-text" class="progress-text">1/9</div>
+      </div>
+      <div class="header-buttons">
+        <button id="prev-btn" class="header-btn" disabled>
+          <i class="fas fa-backward"></i> पिछला
+        </button>
+        <button id="home-btn" class="header-btn">
+          <i class="fas fa-home"></i> होम
+        </button>
+        <div class="scenario-dropdown">
+          <select id="scenario-select" class="scenario-select">
+            <option value="0">1. डीमैट टी-पिन व ओटीपी धोखाधड़ी</option>
+            <option value="1">2. डिजिटल अरेस्ट एवं पोर्टफोलियो जब्ती</option>
+            <option value="2">3. डीमैट आधार ई-केवाईसी सत्यापन कॉल</option>
+            <option value="3">4. इमरजेंसी स्टॉक इन्वेस्टमेंट कॉल</option>
+            <option value="4">5. अवैध ट्रेडिंग ऐप / डब्बा ऐप घोटाला</option>
+            <option value="5">6. सरकारी गारंटीड रिटर्न योजना घोटाला</option>
+            <option value="6">7. फर्जी प्री-आईपीओ / लॉटरी अलॉटमेंट</option>
+            <option value="7">8. डीपफेक स्टॉक सिफारिश फ्रॉड</option>
+            <option value="8">9. रोमांस एवं फर्जी विदेशी फॉरेक्स/क्रिप्टो</option>
+          </select>
+        </div>
+        <button id="next-btn" class="header-btn" disabled>
+          <i class="fas fa-forward"></i> अगला
+        </button>
+      </div>
+    </div>
+
+    <!-- Scenario Intro Screen -->
+    <div id="scenario-intro" class="scenario-intro hidden">
+      <div class="intro-content">
+        <h2 id="intro-title" class="scenario-title">केस विवरण</h2>
+        <p id="intro-description" class="scenario-description">
+          इस परिदृश्य का विश्लेषण करें और सही निर्णय लें।
+        </p>
+        <button id="continue-btn" class="btn-primary">वीडियो केस देखें</button>
+      </div>
+    </div>
+
+    <!-- Video Container -->
+    <div class="video-container">
+      <video id="scenario-video" class="video-box" playsinline></video>
+      
+      <!-- Video Controls -->
+      <div class="video-controls">
+        <button class="control-btn play-pause-btn">
+          <i class="fas fa-play"></i>
+        </button>
+        <button class="control-btn stop-btn">
+          <i class="fas fa-stop"></i>
+        </button>
+        <div class="volume-control">
+          <button class="control-btn volume-btn">
+            <i class="fas fa-volume-up"></i>
+          </button>
+          <input type="range" class="volume-slider" min="0" max="1" step="0.1" value="1">
+        </div>
+      </div>
+    </div>
+
+    <!-- Question Container -->
+    <div id="question-container" class="question-container">
+      <div id="question-text" class="question-text">
+        इस स्थिति में क्या यह जानकारी साझा करना या पैसे भेजना सुरक्षित है?
+      </div>
+      <div class="options-container">
+        <button id="option-yes" class="option-btn">
+          <i class="fas fa-check-circle"></i> हाँ, मैं सहमत हो जाऊंगा/जाऊंगी
+        </button>
+        <button id="option-no" class="option-btn">
+          <i class="fas fa-times-circle"></i> नहीं, यह संदिग्ध/असुरक्षित है
+        </button>
+      </div>
+    </div>
+
+    <!-- Feedback Overlay -->
+    <div id="feedback-overlay" class="feedback-overlay">
+      <div id="feedback-text" class="feedback-text"></div>
+    </div>
+  </div>
+
+  <!-- End Game Screen -->
+  <div id="end-screen" class="screen hidden">
+    <button class="app-home-btn" onclick="window.location.href='../index.html'">
+        ← ऐप होम पर जाएं
+    </button>
+    
+    <div class="end-content">
+        <h1 class="end-title">🎉 बधाई हो! 🎉</h1>
+        <p class="end-message">
+            आपने सभी 9 वित्तीय एवं प्रतिभूति सुरक्षा केस स्टडीज का सफलतापूर्वक सामना कर लिया है! 
+            अब आप एक जागरूक और सतर्क निवेशक हैं जो डीमैट फ्रॉड, डिजिटल अरेस्ट और फर्जी टिप्स से अपनी संपत्ति की रक्षा कर सकते हैं।
+        </p>
+        <button id="restart-btn" class="btn-primary">
+            <i class="fas fa-redo"></i> पुनः अभ्यास करें
+        </button>
+    </div>
+  </div>
+
+  <!-- Audio Elements -->
+  <audio id="start-sound" src="assets/audio/start.mp3"></audio>
+  <audio id="right-sound" src="assets/audio/right.mp3"></audio>
+  <audio id="wrong-sound" src="assets/audio/wrong.mp3"></audio>
+  <audio id="ending-sound" src="assets/audio/ending.mp3"></audio>
+  <audio id="question-sound" src="assets/audio/question.mp3"></audio>
+  <audio id="click-sound" src="assets/audio/click.mp3"></audio>
+  <audio id="message-sound" src="assets/audio/message.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

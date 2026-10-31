@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIVESH RAKSHAK - CDSL Investor Shield Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    <link rel="stylesheet" href="style1.css">
+    <style>
+        .quiz-opt-btn {
+            position: relative;
+            width: 100%;
+            background: rgba(17, 24, 39, 0.75);
+            border: 1px solid #374151;
+            color: #e0f2fe;
+            padding: 1rem 1.25rem 1rem 2.75rem;
+            text-align: left;
+            transition: all 0.2s ease-out;
+            cursor: pointer;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+        }
+        .quiz-opt-btn::before {
+            content: '>';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1.25rem;
+            color: #06b6d4;
+            transition: all 0.2s ease;
+        }
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: var(--ui-border-color);
+            transform: translateX(6px);
+            box-shadow: inset 3px 0 0 #06b6d4, var(--cyan-glow);
+        }
+        .quiz-opt-btn.correct {
+            background: rgba(34, 197, 94, 0.25) !important;
+            border-color: #22c55e !important;
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.5) !important;
+            color: #86efac !important;
+        }
+        .quiz-opt-btn.wrong {
+            background: rgba(239, 68, 68, 0.25) !important;
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.5) !important;
+            color: #fca5a5 !important;
+        }
+        .persona-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .pill-students { background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); }
+        .pill-investors { background: rgba(6, 182, 212, 0.2); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.4); }
+        .pill-seniors { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .cert-border {
+            border: 2px solid #06b6d4;
+            background: radial-gradient(circle at center, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.98));
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.4), inset 0 0 30px rgba(6, 182, 212, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-dvh flex flex-col items-center justify-start p-4">
+
+    <canvas id="particle-canvas"></canvas>
+    <div class="hud-corner hud-top-left"></div>
+    <div class="hud-corner hud-top-right"></div>
+    <div class="hud-corner hud-bottom-left"></div>
+    <div class="hud-corner hud-bottom-right"></div>
+
+    <header class="w-full max-w-4xl flex items-center justify-between py-4 z-20 border-b border-cyan-500/30 mb-6">
+        <div class="flex items-center gap-3">
+            <a href="index.html" class="text-cyan-400 hover:text-white transition flex items-center gap-2 font-chakra text-sm uppercase">
+                <i class="fas fa-arrow-left"></i> <span id="back-nav-text">HUB</span>
+            </a>
+            <span class="text-cyan-500/40">|</span>
+            <div class="flex items-center gap-2">
+                <i class="fas fa-shield-halved text-cyan-400 text-xl"></i>
+                <h1 class="font-chakra text-xl font-bold tracking-wider text-white">CDSL INVESTOR SHIELD QUIZ</h1>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <select id="lang-select" class="tech-select text-sm py-1 px-3">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="w-full max-w-3xl my-auto z-10 space-y-6">
+        
+        <!-- QUIZ CARD -->
+        <div id="quiz-container" class="card p-6 md:p-8">
+            <!-- Top Status Row -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-cyan-500/20 mb-6">
+                <div class="flex items-center gap-2">
+                    <span id="q-counter" class="font-chakra text-cyan-400 font-bold text-lg">QUESTION 1 / 10</span>
+                    <span id="persona-badge" class="persona-pill pill-investors">FIRST-TIME INVESTORS</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="tts-btn" class="text-cyan-400 hover:text-cyan-200 transition text-sm flex items-center gap-1.5 font-chakra" title="Read Aloud">
+                        <i class="fas fa-volume-high"></i> <span id="tts-label">Voice</span>
+                    </button>
+                    <div class="font-chakra text-sm text-gray-300">
+                        <span id="score-label">Score:</span> <span id="current-score" class="text-green-400 font-bold text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Body -->
+            <div class="mb-6">
+                <h2 id="q-title" class="font-chakra text-xl md:text-2xl font-bold text-white mb-2 leading-relaxed"></h2>
+                <p id="q-context" class="text-sm text-cyan-300/80 font-mono"></p>
+            </div>
+
+            <!-- Options Container -->
+            <div id="options-container" class="space-y-3 mb-6"></div>
+
+            <!-- Explanation Box (Hidden initially) -->
+            <div id="explanation-box" class="hidden p-4 rounded bg-cyan-950/40 border border-cyan-500/40 mb-6 animate-fade-in">
+                <div class="flex items-start gap-3">
+                    <i id="explanation-icon" class="fas fa-check-circle text-green-400 text-xl mt-1"></i>
+                    <div>
+                        <h4 id="explanation-title" class="font-chakra font-bold text-sm tracking-wider uppercase mb-1"></h4>
+                        <p id="explanation-text" class="text-sm text-gray-200 leading-relaxed"></p>
+                        <p id="sebi-rule" class="text-xs text-cyan-400 mt-2 font-mono"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <div class="flex justify-end">
+                <button id="next-btn" class="btn-primary hidden" disabled>
+                    <span id="next-btn-text">NEXT QUESTION</span> <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULT & CERTIFICATE MODAL (Hidden initially) -->
+        <div id="result-container" class="hidden space-y-6 animate-fade-in">
+            <div class="card cert-border p-8 md:p-10 text-center relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 text-cyan-500/10 text-9xl pointer-events-none">
+                    <i class="fas fa-award"></i>
+                </div>
+                
+                <div class="flex justify-center mb-4">
+                    <div class="w-20 h-20 rounded-full bg-cyan-500/20 border-2 border-cyan-400 flex items-center justify-center text-4xl text-cyan-300 shadow-lg shadow-cyan-500/30">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                </div>
+
+                <p class="font-chakra text-xs uppercase tracking-widest text-cyan-400 mb-1" id="cert-subtitle">CDSL INVESTOR AWARENESS CREDENTIAL</p>
+                <h2 class="font-chakra text-3xl md:text-4xl font-bold text-white mb-2" id="cert-title">SECURITIES CYBER SHIELD BADGE</h2>
+                
+                <p class="text-gray-300 text-sm max-w-lg mx-auto mb-6" id="cert-desc">
+                    This certifies that the agent has demonstrated exceptional cyber vigilance and financial awareness in navigating India's securities market, protecting Demat assets, and resisting fraud.
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded bg-slate-900/80 border border-cyan-500/30 max-w-xl mx-auto mb-6 text-left">
+                    <div>
+                        <span class="text-xs text-gray-400 block font-chakra">AGENT</span>
+                        <span id="cert-agent-name" class="font-chakra font-bold text-white text-base">INVESTOR-01</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-400 block font-chakra">SCORE</span>
+                        <span id="cert-score-display" class="font-chakra font-bold text-green-400 text-base">10 / 10</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-400 block font-chakra">RATING</span>
+                        <span id="cert-rating-display" class="font-chakra font-bold text-cyan-300 text-base">GUARDIAN</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-400 block font-chakra">VERIFIED BY</span>
+                        <span class="font-chakra font-bold text-yellow-400 text-base">CDSL IDEATHON</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <button id="restart-btn" class="btn-primary">
+                        <i class="fas fa-rotate-right mr-2"></i> <span id="restart-btn-text">RETAKE QUIZ</span>
+                    </button>
+                    <a href="index.html" class="px-6 py-3 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 font-chakra text-sm uppercase tracking-wider transition">
+                        <i class="fas fa-house mr-2"></i> <span id="hub-btn-text">RETURN TO HUB</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="w-full text-center p-4 mt-8 z-10">
+        <p class="font-chakra text-sm text-cyan-500/60 tracking-widest">
+            NIVESH RAKSHAK :: CDSL INVESTOR EDUCATION & CYBER DEFENSE v4.0
+        </p>
+    </footer>
+
+    <script>
+        // --- QUIZ QUESTIONS DATA (10 Authentic Securities Market Scenarios) ---
+        const QUIZ_DATA = [
+            {
+                id: 1,
+                audience: "investors",
+                en: {
+                    title: "What is the primary role of CDSL (Central Depository Services Ltd) in the Indian securities market?",
+                    context: "Demat Infrastructure & Safe Asset Custody",
+                    options: [
+                        { text: "It executes intraday stock trading orders and provides margin loans to retail investors.", isCorrect: false },
+                        { text: "It safely holds shares and securities in electronic dematerialized form, independently of stockbrokers.", isCorrect: true },
+                        { text: "It sets the daily share prices and handles company dividend taxation.", isCorrect: false },
+                        { text: "It sends stock investment recommendations and guarantees 20% annual returns.", isCorrect: false }
+                    ],
+                    explanation: "CDSL is a central securities depository registered with SEBI. Even if a stockbroker goes bankrupt, your shares remain 100% safe in your Demat account held at CDSL.",
+                    rule: "SEBI Depositories Act 1996: Demat holdings are protected independently from brokerage firms."
+                },
+                hi: {
+                    title: "भारतीय प्रतिभूति बाजार में सीडीएसएल (CDSL) की मुख्य भूमिका क्या है?",
+                    context: "डिमैट अवसंरचना एवं सुरक्षित शेयर कस्टडी",
+                    options: [
+                        { text: "यह इंट्राडे स्टॉक ट्रेडिंग ऑर्डर निष्पादित करता है और निवेशकों को लोन देता है।", isCorrect: false },
+                        { text: "यह स्टॉक ब्रोकरों से स्वतंत्र रूप से आपके शेयरों को इलेक्ट्रॉनिक (डिमैट) रूप में सुरक्षित रखता है।", isCorrect: true },
+                        { text: "यह दैनिक शेयर मूल्य तय करता है और कंपनियों के लाभांश कर को संभालता है।", isCorrect: false },
+                        { text: "यह शेयर टिप्स भेजता है और 20% वार्षिक गारंटीड रिटर्न देता है।", isCorrect: false }
+                    ],
+                    explanation: "सीडीएसएल (CDSL) सेबी-पंजीकृत केंद्रीय डिपॉजिटरी है। यदि आपका स्टॉक ब्रोकर बंद भी हो जाए, तो भी आपके शेयर सीडीएसएल में सुरक्षित रहते हैं।",
+                    rule: "सेबी डिपॉजिटरी अधिनियम 1996: डिमैट में शेयर ब्रोकर से पूरी तरह स्वतंत्र और सुरक्षित रहते हैं।"
+                }
+            },
+            {
+                id: 2,
+                audience: "investors",
+                en: {
+                    title: "A caller claiming to be from CDSL/Broker asks for your 6-digit CDSL Demat T-PIN to 're-activate your KYC'. What should you do?",
+                    context: "e-DIS Authorization & T-PIN Protection",
+                    options: [
+                        { text: "Provide the T-PIN immediately to prevent portfolio suspension.", isCorrect: false },
+                        { text: "Provide the T-PIN but tell the caller not to share it with anyone else.", isCorrect: false },
+                        { text: "Refuse and disconnect immediately; Demat T-PIN is an authorization to sell shares and is NEVER requested by officials.", isCorrect: true },
+                        { text: "Send the T-PIN through WhatsApp instead of telephone.", isCorrect: false }
+                    ],
+                    explanation: "Demat T-PIN (electronic Delivery Instruction Slip) is equivalent to signing a blank cheque for your shares. Anyone with your T-PIN and OTP can drain your portfolio.",
+                    rule: "CDSL Advisory: Never disclose your CDSL T-PIN or OTP. Officials never ask for credentials."
+                },
+                hi: {
+                    title: "एक कॉलर खुद को सीडीएसएल या ब्रोकर कर्मचारी बताकर KYC पूरा करने के लिए आपका 6-अंकीय डिमैट T-PIN मांगता है। आपको क्या करना चाहिए?",
+                    context: "e-DIS प्राधिकरण एवं T-PIN सुरक्षा",
+                    options: [
+                        { text: "खाता सस्पेंड होने से बचाने के लिए तुरंत T-PIN बता देना चाहिए।", isCorrect: false },
+                        { text: "T-PIN बता दें पर कॉलर से कहें कि इसे किसी और से शेयर न करे।", isCorrect: false },
+                        { text: "तुरंत मना करें और फोन काटें; T-PIN शेयर बेचने का अधिकार देता है और कोई भी अधिकारी इसे कभी नहीं मांगता।", isCorrect: true },
+                        { text: "फोन पर बोलने के बजाय व्हाट्सएप पर T-PIN भेजें।", isCorrect: false }
+                    ],
+                    explanation: "डिमैट T-PIN (e-DIS) आपके शेयरों पर हस्ताक्षर के समान है। T-PIN और OTP मिलते ही कोई भी आपके शेयर अनधिकृत रूप से बेच सकता है।",
+                    rule: "सीडीएसएल सुरक्षा निर्देश: डिमैट T-PIN केवल शेयर बेचने के समय स्वयं दर्ज करें, किसी कॉलर को कभी न दें।"
+                }
+            },
+            {
+                id: 3,
+                audience: "students",
+                en: {
+                    title: "A viral Telegram channel offers '100% Guaranteed 5x Returns' on a penny stock with 'exclusive operator insider tips'. What is this scam?",
+                    context: "Students & Youth Trap: Market Manipulation",
+                    options: [
+                        { text: "A legitimate high-frequency algorithmic institutional trading technique.", isCorrect: false },
+                        { text: "An illegal 'Pump and Dump' scheme where operators inflate prices and dump on unsuspecting retail buyers.", isCorrect: true },
+                        { text: "A government-sponsored educational program for young campus investors.", isCorrect: false },
+                        { text: "A SEBI-approved venture capital startup allocation round.", isCorrect: false }
+                    ],
+                    explanation: "Fraudsters buy cheap illiquid penny shares, hype them up on social media/Telegram, and dump all their shares when students and beginners buy, crashing the price to zero.",
+                    rule: "SEBI Prohibition of Fraudulent and Unfair Trade Practices (PFUTP) Regulations."
+                },
+                hi: {
+                    title: "एक टेलीग्राम चैनल पेनी स्टॉक पर '100% गारंटीड 5 गुना रिटर्न' और 'ऑपरेटर इनसाइडर टिप' का दावा करता है। यह कौन सा स्कैम है?",
+                    context: "छात्रों व युवाओं का जाल: बाजार हेरफेर",
+                    options: [
+                        { text: "यह एक वैध उच्च-आवृत्ति एल्गोरिदमिक संस्थागत ट्रेडिंग तकनीक है।", isCorrect: false },
+                        { text: "यह एक अवैध 'पंप एंड डंप' घोटाला है, जिसमें प्रमोटर शेयर खरीदकर झूठी खबर फैलाते हैं और युवाओं को फंसाकर अपने शेयर बेच देते हैं।", isCorrect: true },
+                        { text: "यह युवा कैंपस निवेशकों के लिए सरकार द्वारा प्रायोजित कार्यक्रम है।", isCorrect: false },
+                        { text: "यह सेबी द्वारा अनुमोदित वेंचर कैपिटल स्टार्टअप राउंड है।", isCorrect: false }
+                    ],
+                    explanation: "स्कैमर्स सस्ते पेनी स्टॉक पहले खरीद लेते हैं, फिर सोशल मीडिया पर अफवाह फैलाकर नए युवाओं से खरीदवाते हैं और ऊपर के भाव पर अपने शेयर बेचकर भाग जाते हैं।",
+                    rule: "सेबी धोखाधड़ी व अनुचित व्यापार रोकथाम नियम (PFUTP Regulations)।"
+                }
+            },
+            {
+                id: 4,
+                audience: "seniors",
+                en: {
+                    title: "A video call caller dressed as a police officer claims your Demat is linked to a money laundering case and places you under 'Digital Arrest'. What is true?",
+                    context: "Senior Citizen Defense: Digital Arrest Coercion",
+                    options: [
+                        { text: "You must liquidate your shares and wire funds to a 'Supreme Court Escrow Account' for verification.", isCorrect: false },
+                        { text: "There is NO concept of 'Digital Arrest' under Indian law; police and SEBI never interrogate or demand money on video calls.", isCorrect: true },
+                        { text: "You must stay on the video call without telling family members to avoid physical arrest.", isCorrect: false },
+                        { text: "You should delete your Demat app to protect your financial history.", isCorrect: false }
+                    ],
+                    explanation: "The Prime Minister, Supreme Court, and Ministry of Home Affairs have clarified that Digital Arrest does not exist in law. Disconnect immediately and dial 1930.",
+                    rule: "National Cyber Crime Advisory: Indian agencies never issue arrest warrants or conduct trials via Skype/WhatsApp."
+                },
+                hi: {
+                    title: "पुलिस वर्दी में एक वीडियो कॉलर दावा करता है कि आपका डिमैट खाता मनी लॉन्ड्रिंग में शामिल है और आप 'डिजिटल अरेस्ट' हैं। सच क्या है?",
+                    context: "वरिष्ठ नागरिक सुरक्षा: डिजिटल अरेस्ट वसूली",
+                    options: [
+                        { text: "आपको तुरंत अपने शेयर बेचकर पैसे सुप्रीम कोर्ट के 'सत्यापन एस्क्रो खाते' में ट्रांसफर करने होंगे।", isCorrect: false },
+                        { text: "भारतीय कानून में 'डिजिटल अरेस्ट' नाम की कोई व्यवस्था नहीं है; पुलिस या सेबी कभी वीडियो कॉल पर गिरफ्तारी या पैसे की मांग नहीं करते।", isCorrect: true },
+                        { text: "वारंट से बचने के लिए परिवार से छिपाकर वीडियो कॉल पर बने रहना चाहिए।", isCorrect: false },
+                        { text: "अपने वित्तीय रिकॉर्ड छिपाने के लिए डिमैट ऐप डिलीट कर देना चाहिए।", isCorrect: false }
+                    ],
+                    explanation: "प्रधानमंत्री और गृह मंत्रालय ने स्पष्ट चेतावनी जारी की है कि डिजिटल अरेस्ट 100% संगठित साइबर अपराध है। तुरंत कॉल काटें और 1930 पर सूचना दें।",
+                    rule: "राष्ट्रीय साइबर अपराध परामर्श: कोई भी कानूनी एजेंसी वीडियो कॉल पर पैसे ट्रांसफर करने को नहीं कहती।"
+                }
+            },
+            {
+                id: 5,
+                audience: "seniors",
+                en: {
+                    title: "Why does SEBI mandate adding a 'Nominee' to your Demat and Mutual Fund accounts?",
+                    context: "Senior Citizens & Wealth Protection: Demat Nomination",
+                    options: [
+                        { text: "Nomination allows nominees to trade and execute intraday orders without the owner's knowledge.", isCorrect: false },
+                        { text: "Nomination ensures hassle-free transfer of securities to legal heirs without painful court succession battles.", isCorrect: true },
+                        { text: "Nomination reduces capital gains tax to 0% for all senior citizens.", isCorrect: false },
+                        { text: "Nomination is mandatory only if an investor owns more than ₹10 Crores in shares.", isCorrect: false }
+                    ],
+                    explanation: "Demat nomination ensures that after an investor passes away, their hard-earned equity and mutual fund savings pass directly to the registered nominee without legal paralysis.",
+                    rule: "SEBI Master Circular: Nomination in Demat/Mutual Fund holdings protects family wealth continuity."
+                },
+                hi: {
+                    title: "सेबी (SEBI) डिमैट और म्यूचुअल फंड खातों में 'नॉमिनी' जोड़ना क्यों अनिवार्य करता है?",
+                    context: "वरिष्ठ नागरिक एवं संपत्ति सुरक्षा: डिमैट नॉमिनेशन",
+                    options: [
+                        { text: "नॉमिनेशन से नॉमिनी खाताधारक को बताए बिना शेयर ट्रेडिंग कर सकता है।", isCorrect: false },
+                        { text: "नॉमिनेशन सुनिश्चित करता है कि अनहोनी होने पर शेयर और म्यूचुअल फंड बिना कानूनी अदालती उलझन के उत्तराधिकारी को मिल जाएं।", isCorrect: true },
+                        { text: "नॉमिनेशन से वरिष्ठ नागरिकों का कैपिटल गेन टैक्स 0% हो जाता है।", isCorrect: false },
+                        { text: "नॉमिनेशन केवल उन लोगों के लिए जरूरी है जिनके पास ₹10 करोड़ से अधिक के शेयर हैं।", isCorrect: false }
+                    ],
+                    explanation: "डिमैट में नॉमिनी दर्ज होने से निवेशक के न रहने पर उनकी जमा पूंजी बिना उत्तराधिकार प्रमाणपत्र (Succession Certificate) के नॉमिनी को ट्रांसफर हो जाती है।",
+                    rule: "सेबी मास्टर सर्कुलर: डिमैट और म्यूचुअल फंड में नॉमिनेशन परिवार की वित्तीय सुरक्षा की रीढ़ है।"
+                }
+            },
+            {
+                id: 6,
+                audience: "investors",
+                en: {
+                    title: "What is CDSL CAS (Consolidated Account Statement) and how does it protect investors?",
+                    context: "Portfolio Transparency & Audit Hygiene",
+                    options: [
+                        { text: "It is an automated trading bot that buys dividend stocks each month.", isCorrect: false },
+                        { text: "It is a unified monthly statement showing all Demat holdings and Mutual Funds across all brokers, exposing unauthorized transactions.", isCorrect: true },
+                        { text: "It is an insurance scheme that pays cash if stock prices go down.", isCorrect: false },
+                        { text: "It is a promotional coupon sent by depositories for brokerage discounts.", isCorrect: false }
+                    ],
+                    explanation: "CDSL CAS gives you a tamper-proof consolidated view of all securities across every broker. By checking your CAS monthly, you can immediately spot unauthorized debits.",
+                    rule: "SEBI Mandate: Depositories generate monthly CAS for all active Demat accounts."
+                },
+                hi: {
+                    title: "सीडीएसएल CAS (Consolidated Account Statement) क्या है और यह निवेशकों की रक्षा कैसे करता है?",
+                    context: "पोर्टफोलियो पारदर्शिता एवं ऑडिट सतर्कता",
+                    options: [
+                        { text: "यह एक ऑटोमेटेड बॉट है जो हर महीने डिविडेंड वाले शेयर खरीदता है।", isCorrect: false },
+                        { text: "यह एक संयुक्त मासिक स्टेटमेंट है जो सभी ब्रोकरों के पास मौजूद आपके डिमैट शेयर और म्यूचुअल फंड दिखाता है, जिससे अनधिकृत लेनदेन पकड़ में आता है।", isCorrect: true },
+                        { text: "यह एक बीमा योजना है जो शेयर भाव गिरने पर नुकसान की भरपाई करती है।", isCorrect: false },
+                        { text: "यह ब्रोकरेज डिस्काउंट के लिए भेजा गया प्रमोशनल कूपन है।", isCorrect: false }
+                    ],
+                    explanation: "CAS आपको एक ही जगह आपके सभी खातों के शेयरों का अधिकृत लेखा-जोखा देता है। इसे हर महीने चेक करने से ब्रोकर द्वारा शेयरों के किसी भी गलत इस्तेमाल का तुरंत पता चल जाता है।",
+                    rule: "सेबी नियम: सभी सक्रिय डिमैट खातों के लिए डिपॉजिटरी द्वारा मासिक CAS जारी किया जाता है।"
+                }
+            },
+            {
+                id: 7,
+                audience: "students",
+                en: {
+                    title: "A social media finfluencer offers paid access to an algorithmic trading robot guaranteeing 15% monthly profits. What is the reality?",
+                    context: "Students & Beginners: Finfluencer Traps",
+                    options: [
+                        { text: "It is genuine if the finfluencer has over 100,000 followers on Instagram.", isCorrect: false },
+                        { text: "Under SEBI regulations, no registered entity is permitted to guarantee returns; algorithmic profits are subject to high market risk.", isCorrect: true },
+                        { text: "It is legitimate because AI models never make losing trades in stock markets.", isCorrect: false },
+                        { text: "It is legal provided payment is made using cryptocurrency.", isCorrect: false }
+                    ],
+                    explanation: "SEBI guidelines strictly prohibit guaranteeing returns. Unregistered finfluencers sharing fake screenshots often run unlicensed illegal investment advisory rackets.",
+                    rule: "SEBI (Research Analysts) Regulations & Guidelines on Finfluencer Partnerships."
+                },
+                hi: {
+                    title: "एक सोशल मीडिया फिनफ्लुएंसर प्रति माह 15% गारंटीड मुनाफे वाले एल्गो-ट्रेडिंग बॉट का सशुल्क एक्सेस बेचता है। सच्चाई क्या है?",
+                    context: "छात्र व नए निवेशक: फिनफ्लुएंसर के झांसे",
+                    options: [
+                        { text: "यदि इंस्टाग्राम पर फिनफ्लुएंसर के 1 लाख से अधिक फॉलोअर्स हैं तो यह पूरी तरह असली है।", isCorrect: false },
+                        { text: "सेबी के सख्त नियमों के अनुसार शेयर बाजार में गारंटीड रिटर्न का वादा करना अवैध है; एल्गो ट्रेडिंग में भी भारी जोखिम होता है।", isCorrect: true },
+                        { text: "यह वैध है क्योंकि एआई (AI) बॉट स्टॉक मार्केट में कभी घाटा नहीं करते।", isCorrect: false },
+                        { text: "यह कानूनी है यदि भुगतान क्रिप्टोकरंसी से किया गया हो।", isCorrect: false }
+                    ],
+                    explanation: "सेबी किसी भी संस्था को शेयर बाजार में गारंटीड मुनाफे का वादा करने की अनुमति नहीं देता। सोशल मीडिया पर फर्जी स्क्रीनशॉट दिखाकर युवाओं को ठगना आम अपराध है।",
+                    rule: "सेबी रिसर्च एनालिस्ट नियम: अपंजीकृत सलाहकारों से निवेश सलाह लेना वित्तीय जोखिम है।"
+                }
+            },
+            {
+                id: 8,
+                audience: "investors",
+                en: {
+                    title: "When applying for an Initial Public Offering (IPO), how does ASBA (Application Supported by Blocked Amount) protect your money?",
+                    context: "First-Time Investors: Safe IPO Applications",
+                    options: [
+                        { text: "Your funds stay safely in your own bank account and are only debited if shares are successfully allotted.", isCorrect: true },
+                        { text: "Your money is sent to a third-party merchant UPI handle for temporary safekeeping.", isCorrect: false },
+                        { text: "Your money is converted into US Dollars until the IPO listing day.", isCorrect: false },
+                        { text: "It charges a mandatory 10% non-refundable processing fee for bidding.", isCorrect: false }
+                    ],
+                    explanation: "With ASBA, money never leaves your bank account during bidding. If you don't get the allotment, the lien/block is simply removed with zero risk of loss.",
+                    rule: "SEBI ASBA Mechanism: Mandatory safe bidding framework for retail investors in IPOs."
+                },
+                hi: {
+                    title: "आईपीओ (IPO) में आवेदन करते समय ASBA प्रणाली आपके पैसों की सुरक्षा कैसे करती है?",
+                    context: "पहली बार निवेशक: सुरक्षित आईपीओ आवेदन",
+                    options: [
+                        { text: "आपका पैसा आपके ही बैंक खाते में ब्लॉक रहता है और शेयर अलॉट होने पर ही काटा जाता है।", isCorrect: true },
+                        { text: "आपका पैसा किसी मर्चेंट के व्यक्तिगत यूपीआई खाते में सुरक्षित रख दिया जाता है।", isCorrect: false },
+                        { text: "अलॉटमेंट के दिन तक आपका पैसा अमेरिकी डॉलर में बदल दिया जाता है।", isCorrect: false },
+                        { text: "यह बोली लगाने के लिए 10% गैर-वापसी योग्य प्रोसेसिंग शुल्क लेता है।", isCorrect: false }
+                    ],
+                    explanation: "ASBA में आपका पैसा आपके ही बचत खाते में सुरक्षित रहता है और उस पर ब्याज भी मिलता रहता है। शेयर अलॉट न होने पर ब्लॉक अपने आप हट जाता है। किसी व्यक्ति को पैसा भेजना हमेशा फ्रॉड होता है।",
+                    rule: "सेबी ASBA प्रक्रिया: रिटेल निवेशकों के लिए आईपीओ में आवेदन का एकमात्र सुरक्षित नियम।"
+                }
+            },
+            {
+                id: 9,
+                audience: "investors",
+                en: {
+                    title: "A WhatsApp contact invites you to an exclusive 'Institutional Trading Terminal' and sends a file named `trading-pro.apk`. Why is this dangerous?",
+                    context: "Cyber Safety: Sideloaded Trading APK Malware",
+                    options: [
+                        { text: "It uses too much mobile phone storage and slows down video playback.", isCorrect: false },
+                        { text: "Sideloaded APKs bypass app store security and typically contain spyware that intercepts SMS OTPs and banking passwords.", isCorrect: true },
+                        { text: "It is only dangerous if your phone's battery is below 20%.", isCorrect: false },
+                        { text: "It requires you to trade using high-speed 5G internet connection.", isCorrect: false }
+                    ],
+                    explanation: "Cybercriminals build lookalike trading apps distributed via Telegram/WhatsApp APKs. Once installed, they read your SMS to steal bank OTPs and show fictitious trading gains.",
+                    rule: "CERT-In & SEBI Advisory: Download trading applications exclusively from registered brokers on official App Stores."
+                },
+                hi: {
+                    title: "व्हाट्सएप पर कोई आपको 'विशेष संस्थागत ट्रेडिंग टर्मिनल' का लिंक देकर `trading-pro.apk` फाइल भेजता है। यह खतरनाक क्यों है?",
+                    context: "साइबर सुरक्षा: साइडलोडेड ट्रेडिंग एपीके मैलवेयर",
+                    options: [
+                        { text: "यह फोन का बहुत अधिक स्टोरेज इस्तेमाल करता है और फोन धीमा कर देता है।", isCorrect: false },
+                        { text: "अज्ञात APK फाइलें प्ले स्टोर सुरक्षा को बाईपास करती हैं और आपके फोन से बैंकिंग पासवर्ड और एसएमएस ओटीपी चुरा लेती हैं।", isCorrect: true },
+                        { text: "यह केवल तभी खतरनाक है जब फोन की बैटरी 20% से कम हो।", isCorrect: false },
+                        { text: "इसके लिए हाई-स्पीड 5G इंटरनेट की आवश्यकता होती है।", isCorrect: false }
+                    ],
+                    explanation: "धोखेबाज असली ब्रोकर जैसे दिखने वाले नकली APK ऐप बनाते हैं। इंस्टॉल होते ही यह फोन की स्क्रीन रिकॉर्ड कर लेता है और आपके बैंक खाते से पैसे उड़ा लेता है।",
+                    rule: "CERT-In व सेबी दिशा-निर्देश: ट्रेडिंग ऐप्स केवल गूगल प्ले स्टोर या अधिकृत ब्रोकर वेबसाइट से ही इंस्टॉल करें।"
+                }
+            },
+            {
+                id: 10,
+                audience: "seniors",
+                en: {
+                    title: "If you fall victim to an unauthorized Demat transaction or securities cyber fraud, which TWO emergency actions should you take immediately?",
+                    context: "Incident Response: Emergency Reporting",
+                    options: [
+                        { text: "Delete your email account and wait for the monthly statement.", isCorrect: false },
+                        { text: "Dial the National Cybercrime Helpline 1930 and file a complaint on SEBI SCORES (scores.sebi.gov.in).", isCorrect: true },
+                        { text: "Hire an online 'private money recovery hacker' found on Instagram comments.", isCorrect: false },
+                        { text: "Keep silent to protect your credit score from going down.", isCorrect: false }
+                    ],
+                    explanation: "Dialing 1930 within the 'golden hour' triggers banking freeze mechanisms across mule accounts, while SEBI SCORES mandates the broker and depository to investigate.",
+                    rule: "Ministry of Home Affairs 1930 Helpline & SEBI SCORES 2.0 Grievance Redressal System."
+                },
+                hi: {
+                    title: "यदि आपके डिमैट खाते से अनधिकृत शेयर ट्रांसफर या धोखाधड़ी हो जाए, तो तुरंत कौन से दो आपातकालीन कदम उठाने चाहिए?",
+                    context: "घटना प्रतिक्रिया: आपातकालीन रिपोर्टिंग",
+                    options: [
+                        { text: "अपना ईमेल डिलीट कर दें और अगले महीने के स्टेटमेंट का इंतजार करें।", isCorrect: false },
+                        { text: "तुरंत राष्ट्रीय साइबर हेल्पलाइन 1930 पर कॉल करें और सेबी SCORES पोर्टल (scores.sebi.gov.in) पर शिकायत दर्ज करें।", isCorrect: true },
+                        { text: "सोशल मीडिया पर विज्ञापन देने वाले किसी निजी 'मनी रिकवरी हैकर' को पैसे दें।", isCorrect: false },
+                        { text: "क्रेडिट स्कोर खराब होने के डर से चुप रहें और किसी को न बताएं।", isCorrect: false }
+                    ],
+                    explanation: "धोखाधड़ी के 'गोल्डन आवर' में 1930 पर कॉल करने से ठगों के बैंक खाते तुरंत फ्रीज करवा दिए जाते हैं, और सेबी स्कोर्स पोर्टल पर ब्रोकर की जवाबदेही तय होती है।",
+                    rule: "गृह मंत्रालय साइबर हेल्पलाइन 1930 एवं सेबी स्कोर्स (SCORES 2.0) शिकायत निवारण प्रणाली।"
+                }
+            }
+        ];
+
+        // --- AUDIO MANAGER ---
+        const audioManager = {
+            isInitialized: false,
+            synths: {},
+            async init() {
+                if (this.isInitialized) return;
+                try {
+                    await Tone.start();
+                    this.synths.click = new Tone.Synth({ oscillator: { type: "sine" }, envelope: { attack: 0.005, decay: 0.1, sustain: 0, release: 0.1 } }).toDestination();
+                    this.synths.correct = new Tone.PolySynth(Tone.Synth).toDestination();
+                    this.synths.wrong = new Tone.Synth({ oscillator: { type: "sawtooth" }, envelope: { attack: 0.01, decay: 0.3, sustain: 0, release: 0.1 } }).toDestination();
+                    this.synths.victory = new Tone.PolySynth(Tone.Synth).toDestination();
+                    this.isInitialized = true;
+                } catch (e) {
+                    console.warn("Audio init failed:", e);
+                }
+            },
+            play(type) {
+                if (!this.isInitialized) return;
+                try {
+                    const now = Tone.now();
+                    if (type === 'click') this.synths.click.triggerAttackRelease("C5", "8n", now);
+                    if (type === 'correct') this.synths.correct.triggerAttackRelease(["E5", "G#5", "C6"], "8n", now);
+                    if (type === 'wrong') this.synths.wrong.triggerAttackRelease("C3", "4n", now);
+                    if (type === 'victory') this.synths.victory.triggerAttackRelease(["C4", "G4", "C5", "E5", "G5", "C6"], "1n", now);
+                } catch(e) {}
+            }
+        };
+
+        // --- STATE ---
+        const state = {
+            currentIdx: 0,
+            score: 0,
+            language: localStorage.getItem('niveshRakshakLang') || 'en',
+            answered: false,
+            userName: localStorage.getItem('niveshRakshakUser') || 'INVESTOR-01'
+        };
+
+        // --- SPEECH SYNTHESIS ---
+        function speakCurrentQuestion() {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const q = QUIZ_DATA[state.currentIdx][state.language];
+            const textToSpeak = `${q.title}. ${q.options.map((o, idx) => `Option ${idx+1}: ${o.text}`).join('. ')}`;
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            const isHi = state.language === 'hi';
+            utterance.lang = isHi ? 'hi-IN' : 'en-US';
+            utterance.rate = isHi ? 0.92 : 0.98;
+            utterance.pitch = 1.15; // Female vocal pitch
+
+            const voices = window.speechSynthesis.getVoices();
+            if (voices && voices.length > 0) {
+                const maleP = ['david', 'mark', 'george', 'ravi', 'hemant', 'guy', 'stefan', 'male', 'boy'];
+                const isMale = (v) => maleP.some(p => (v.name || '').toLowerCase().includes(p));
+                if (isHi) {
+                    const fHi = ['swara', 'kalpana', 'heera', 'sunita', 'kavita', 'lekha', 'female'];
+                    const v = voices.find(v => (v.lang.startsWith('hi') || (v.name||'').toLowerCase().includes('hindi')) && fHi.some(k => (v.name||'').toLowerCase().includes(k)) && !isMale(v))
+                           || voices.find(v => (v.lang.startsWith('hi') || (v.name||'').toLowerCase().includes('hindi')) && !isMale(v));
+                    if (v) utterance.voice = v;
+                } else {
+                    const fEn = ['zira', 'neerja', 'jenny', 'aria', 'samantha', 'victoria', 'karen', 'female'];
+                    const v = voices.find(v => v.lang.startsWith('en') && fEn.some(k => (v.name||'').toLowerCase().includes(k)) && !isMale(v))
+                           || voices.find(v => v.lang.startsWith('en') && !isMale(v));
+                    if (v) utterance.voice = v;
+                }
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // --- RENDER CURRENT QUESTION ---
+        function renderQuestion() {
+            state.answered = false;
+            const q = QUIZ_DATA[state.currentIdx];
+            const qData = q[state.language];
+
+            // Counter & Persona Pill
+            document.getElementById('q-counter').textContent = state.language === 'hi' 
+                ? `प्रश्न ${state.currentIdx + 1} / ${QUIZ_DATA.length}` 
+                : `QUESTION ${state.currentIdx + 1} / ${QUIZ_DATA.length}`;
+            
+            const badge = document.getElementById('persona-badge');
+            if (q.audience === 'students') {
+                badge.className = 'persona-pill pill-students';
+                badge.textContent = state.language === 'hi' ? 'छात्र व युवा' : 'STUDENTS & YOUTH';
+            } else if (q.audience === 'seniors') {
+                badge.className = 'persona-pill pill-seniors';
+                badge.textContent = state.language === 'hi' ? 'वरिष्ठ नागरिक' : 'SENIOR CITIZENS';
+            } else {
+                badge.className = 'persona-pill pill-investors';
+                badge.textContent = state.language === 'hi' ? 'पहली बार निवेशक' : 'FIRST-TIME INVESTORS';
+            }
+
+            document.getElementById('current-score').textContent = state.score;
+            document.getElementById('q-title').textContent = qData.title;
+            document.getElementById('q-context').textContent = `// ${qData.context}`;
+
+            // Options
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt-btn';
+                btn.textContent = opt.text;
+                btn.onclick = () => handleSelectOption(btn, opt.isCorrect, qData);
+                container.appendChild(btn);
+            });
+
+            // Reset Explanation & Next button
+            document.getElementById('explanation-box').classList.add('hidden');
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.classList.add('hidden');
+            nextBtn.disabled = true;
+            document.getElementById('next-btn-text').textContent = state.language === 'hi' ? 'अगला प्रश्न' : 'NEXT QUESTION';
+        }
+
+        function handleSelectOption(selectedBtn, isCorrect, qData) {
+            if (state.answered) return;
+            state.answered = true;
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+            allBtns.forEach(btn => btn.disabled = true);
+
+            const expBox = document.getElementById('explanation-box');
+            const expIcon = document.getElementById('explanation-icon');
+            const expTitle = document.getElementById('explanation-title');
+            const expText = document.getElementById('explanation-text');
+            const sebiRule = document.getElementById('sebi-rule');
+
+            if (isCorrect) {
+                audioManager.play('correct');
+                selectedBtn.classList.add('correct');
+                state.score += 10;
+                document.getElementById('current-score').textContent = state.score;
+
+                expIcon.className = "fas fa-shield-check text-green-400 text-2xl mt-1";
+                expTitle.className = "font-chakra font-bold text-sm tracking-wider uppercase mb-1 text-green-400";
+                expTitle.textContent = state.language === 'hi' ? "सटीक निर्णय! साइबर सुरक्षा सुरक्षित" : "CORRECT DEFENSE! SECURITY VALIDATED";
+            } else {
+                audioManager.play('wrong');
+                selectedBtn.classList.add('wrong');
+                // Highlight the correct one
+                qData.options.forEach((opt, idx) => {
+                    if (opt.isCorrect) allBtns[idx].classList.add('correct');
+                });
+
+                expIcon.className = "fas fa-triangle-exclamation text-red-400 text-2xl mt-1";
+                expTitle.className = "font-chakra font-bold text-sm tracking-wider uppercase mb-1 text-red-400";
+                expTitle.textContent = state.language === 'hi' ? "खतरा! वित्तीय जोखिम पहचाना गया" : "BREACH DETECTED! FINANCIAL RISK EXPOSED";
+            }
+
+            expText.textContent = qData.explanation;
+            sebiRule.textContent = `[REGULATION] ${qData.rule}`;
+            expBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.disabled = false;
+        }
+
+        function handleNext() {
+            audioManager.play('click');
+            if (state.currentIdx < QUIZ_DATA.length - 1) {
+                state.currentIdx++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            audioManager.play('victory');
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resContainer = document.getElementById('result-container');
+            resContainer.classList.remove('hidden');
+
+            const total = QUIZ_DATA.length * 10;
+            const pct = (state.score / total) * 100;
+            
+            document.getElementById('cert-agent-name').textContent = state.userName;
+            document.getElementById('cert-score-display').textContent = `${state.score} / ${total}`;
+            
+            let rating = "ROOKIE DEFENDER";
+            if (pct >= 80) rating = "CDSL CYBER GUARDIAN";
+            else if (pct >= 50) rating = "VIGILANT INVESTOR";
+            document.getElementById('cert-rating-display').textContent = rating;
+
+            // Save high score locally
+            const prevScore = parseInt(localStorage.getItem('niveshRakshakQuizScore') || '0', 10);
+            if (state.score > prevScore) {
+                localStorage.setItem('niveshRakshakQuizScore', state.score.toString());
+            }
+        }
+
+        function restartQuiz() {
+            state.currentIdx = 0;
+            state.score = 0;
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // --- PARTICLE ANIMATION ---
+        function runParticleAnimation() {
+            const canvas = document.getElementById('particle-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+            for (let i = 0; i < 70; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 1,
+                    speedX: (Math.random() * 0.2) - 0.1,
+                    speedY: (Math.random() * 0.2) - 0.1
+                });
+            }
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'rgba(100, 230, 255, 0.3)';
+                for (let p of particles) {
+                    p.x += p.speedX; p.y += p.speedY;
+                    if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+                    if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.addEventListener('click', () => audioManager.init(), { once: true });
+            runParticleAnimation();
+
+            const langSelect = document.getElementById('lang-select');
+            langSelect.value = state.language;
+            langSelect.addEventListener('change', (e) => {
+                state.language = e.target.value;
+                localStorage.setItem('niveshRakshakLang', state.language);
+                renderQuestion();
+            });
+
+            document.getElementById('tts-btn').addEventListener('click', () => {
+                audioManager.play('click');
+                speakCurrentQuestion();
+            });
+
+            document.getElementById('next-btn').addEventListener('click', handleNext);
+            document.getElementById('restart-btn').addEventListener('click', restartQuiz);
+
+            renderQuestion();
+        });
+    </script>
+</body>
+</html>
+
