@@ -1499,7 +1499,19 @@ Each turn must have 2 nuanced 'userOptions'. The 'wrong' option sounds compliant
                     if (user) { state.userId = user.uid; } 
                     else {
                         try { await signInAnonymously(state.auth); return; } 
-                        catch (authError) { console.error("Anonymous auth failed:", authError); document.getElementById('app').innerHTML = renderLoadingScreen("Auth Error"); return; }
+                        catch (authError) {
+                            console.warn("Anonymous auth failed, using offline fallback:", authError);
+                            state.isAuthReady = true;
+                            state.allScenarios = getFallbackScenarios();
+                            if (state.username && state.gender) {
+                                selectNextScenario(state.allScenarios.map((sc, index) => ({...sc, originalIndex: index})));
+                                state.currentView = 'call';
+                            } else {
+                                state.currentView = 'login';
+                            }
+                            render();
+                            return;
+                        }
                     }
                     
                     if (!state.isAuthReady && state.userId) {

@@ -385,7 +385,10 @@ function filterModules(filter) {
 }
 
 // --- Boot & Firebase ---
+let bootStarted = false;
 function startBootSequence() {
+    if (bootStarted) return;
+    bootStarted = true;
     const container = document.getElementById('boot-sequence');
     if (!container) return;
     container.innerHTML = '';
@@ -413,6 +416,14 @@ function startBootSequence() {
 }
 
 async function initFirebase() {
+    // Fallback: never hang on the connecting screen if Firebase is slow or offline
+    const fallbackTimer = setTimeout(() => {
+        if (!bootStarted) {
+            console.warn("Firebase connection timed out; proceeding in offline/local mode.");
+            startBootSequence();
+        }
+    }, 3000);
+
     try {
         const app = initializeApp(FIREBASE_CONFIG);
         state.db = getFirestore(app);
@@ -428,18 +439,22 @@ async function initFirebase() {
                     await signInAnonymously(state.auth); 
                     return; 
                 } catch (authError) { 
-                    console.error("Anonymous auth failed:", authError); 
+                    console.warn("Anonymous auth unavailable, falling back to local mode:", authError);
+                    clearTimeout(fallbackTimer);
+                    startBootSequence();
                     return;
                 }
             }
             
             if (state.userId) {
+                clearTimeout(fallbackTimer);
                 await loadUserData();
                 startBootSequence();
             }
         });
     } catch (error) {
         console.error("Error initializing Firebase:", error);
+        clearTimeout(fallbackTimer);
         startBootSequence();
     }
 }
