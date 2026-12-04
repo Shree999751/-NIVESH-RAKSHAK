@@ -1,10 +1,10 @@
-# DESIGN.md — NIVESH RAKSHAK (CDSL Ideathon Edition)
-## Depository Cyber-Shield & Financial Awareness Platform for Bharat
+# DESIGN.md — NIVESH RAKSHAK (NISM Ideathon 2026 Edition)
+## Securities Market Cyber-Shield & Financial Awareness Platform for Bharat
 
 ---
 version: 2.0.0
-name: Nivesh-Rakshak-CDSL-Design-System
-theme: Cyber-Depository Terminal & Investor Protection HUD
+name: Nivesh-Rakshak-NISM-Design-System
+theme: Cyber-Securities Terminal & Investor Protection HUD
 target_audiences:
   - Students & Young Earners
   - First-Time Retail Investors
@@ -17,7 +17,7 @@ core_values:
 ---
 
 ## 1. Executive Vision & Problem Alignment
-The **Central Depository Services Limited (CDSL) Ideathon (2nd Edition)** calls for innovative, scalable solutions to safeguard and empower three critical demographic segments:
+**NISM Ideathon 2026**, organized by the **National Institute of Securities Markets (NISM)** (established by **SEBI**), invites practical, innovative solutions for financial literacy, investor protection, digital safety, and RegTech innovation across the Indian securities market. Nivesh Rakshak safeguards three critical demographic segments:
 1. **Students**: Vulnerable to "finfluencer" hype, pump-and-dump telegram channels, fake gaming/trading apps, and task-based financial scams. Need fundamental compounding knowledge and scam skepticism.
 2. **First-Time Investors**: Navigating the transition from bank accounts to Demat/Trading accounts. Need demystification of BO IDs, Demat T-PIN, e-DIS, Consolidated Account Statements (CAS), and protection against unregistered investment advisors.
 3. **Senior Citizens**: Stewards of life savings and pensions. Prime targets for "Digital Arrest" coercion, impersonation of SEBI/police officials, fake high-return fixed deposits, and un-nominated Demat portfolios. Need high-clarity voice assistance, simple language, and family nomination safety.

@@ -237,8 +237,8 @@ const voiceManager = {
     readDashboardOverview() {
         const isHi = state.language === 'hi';
         const msg = isHi
-            ? `निवेश रक्षक में आपका स्वागत है, ${state.username || 'निवेशक'}! सीडीएसएल इन्वेस्टर साइबर सुरक्षा शील्ड सक्रिय है। आप छह प्रमुख सुरक्षा मॉड्यूल्स खेल सकते हैं: द स्कैमर्स कॉल, इन्वेस्टर शील्ड क्विज, साइबर रक्षक वीडियो, जागरूकता कार्ड्स, स्कैम रडार, और नियामक वीडियो अभिलेखागार। किसी भी मॉड्यूल पर क्लिक करके अभ्यास शुरू करें।`
-            : `Welcome back to Nivesh Rakshak, ${state.username || 'Investor'}! CDSL Investor Cyber Defense Shield is active. Explore our 6 defense modules: The Scammer's Call simulator, CDSL Investor Shield Quiz, CyberRakshak Video Cases, Jagrukta Flashcards, CDSL Scam Radar, and the Regulatory Video Archive. Click any module to start learning.`;
+            ? `निवेश रक्षक में आपका स्वागत है, ${state.username || 'निवेशक'}! एनआईएसएम आइडियाथॉन 2026 के लिए विकसित सेबी एवं प्रतिभूति बाजार साइबर सुरक्षा शील्ड सक्रिय है। आप छह प्रमुख सुरक्षा मॉड्यूल्स खेल सकते हैं: द स्कैमर्स कॉल, इन्वेस्टर शील्ड क्विज, साइबर रक्षक वीडियो, जागरूकता कार्ड्स, स्कैम रडार, और नियामक वीडियो अभिलेखागार। किसी भी मॉड्यूल पर क्लिक करके अभ्यास शुरू करें।`
+            : `Welcome back to Nivesh Rakshak, ${state.username || 'Investor'}! Built for NISM Ideathon 2026, your SEBI and securities market cyber defense shield is active. Explore our 6 defense modules: The Scammer's Call simulator, CDSL Investor Shield Quiz, CyberRakshak Video Cases, Jagrukta Flashcards, CDSL Scam Radar, and the Regulatory Video Archive. Click any module to start learning.`;
         this.speak(msg);
     },
 

@@ -1,60 +1,64 @@
 # NIVESH RAKSHAK (निवेश रक्षक)
-## Advanced Investor Awareness and Cyber Defense Platform for the Securities Market
-*Developed for the Second Edition of the CDSL Ideathon*
+## Securities Market Investor Awareness, RegTech & Cyber Defense Platform
+*Developed for **NISM Ideathon 2026** — National Institute of Securities Markets (Established by SEBI)*
+
+* **Live Application**: [https://nivesh-rakshak.web.app](https://nivesh-rakshak.web.app)
+* **Source Repository**: [https://github.com/Shree999751/-NIVESH-RAKSHAK](https://github.com/Shree999751/-NIVESH-RAKSHAK)
 
 ---
 
 ## Executive Summary
 
-**Nivesh Rakshak** is an institutional-grade digital defense and securities literacy platform designed to safeguard retail investors in the Indian capital markets. Developed in alignment with the depository mission of **Central Depository Services (India) Limited (CDSL)** and the regulatory mandate of the **Securities and Exchange Board of India (SEBI)**, the platform integrates capital market education with practical cyber fraud defense.
+**Nivesh Rakshak** is an interactive digital defense, RegTech, and securities literacy platform built for the Indian capital markets. Developed for **NISM Ideathon 2026**, it bridges **investor education**, **behavioral fraud resilience**, and **AI-powered threat detection** to protect retail participants across India.
 
-The platform addresses the critical intersection where digital onboarding meets sophisticated financial crime: Demat credential phishing, unauthorized trading via fraudulent apps, algorithmic trading scams, and law enforcement impersonation ("Digital Arrest").
-
----
-
-## Core Value Pillars
-
-The architecture of Nivesh Rakshak directly reflects the four foundational pillars mandated by the CDSL Ideathon:
-
-1. **Empowerment**: Delivers actionable knowledge on disciplined wealth accumulation, depository custody rights, and independent investment evaluation to protect retail participants from manipulative tipsters.
-2. **Trust**: Eliminates ambiguity regarding depository functions by illustrating the segregation between stockbrokers and CDSL, educating investors on Consolidated Account Statement (CAS) audits, and verifying SEBI-registered intermediaries.
-3. **Safety**: Equips market participants with the skills to identify, resist, and report sophisticated fraud schemes, including Demat T-PIN theft, fake pre-IPO syndicates, and video extortion scams.
-4. **Inclusion**: Provides full dual-language support (English and Hindi), low-bandwidth accessibility, screen-reader compatibility, and female synthetic voice narration for low-literacy and elderly accessibility.
+The platform directly targets the real-world vulnerabilities facing Indian retail investors: AI-enabled deepfake finfluencers, counterfeit trading applications, high-risk speculative F&O traps, Demat T-PIN phishing, unlisted pre-IPO syndicates, and "Digital Arrest" video extortion.
 
 ---
 
-## Audience Matrices and Threat Mitigation
+## Alignment with NISM Ideathon 2026 Themes
+
+Every module in Nivesh Rakshak maps directly to the five indicative themes of **NISM Ideathon 2026**:
+
+| NISM Ideathon 2026 Theme | Problem Focus | Nivesh Rakshak Implementation |
+| :--- | :--- | :--- |
+| **1. Digital Safety & Responsible AI (Detect & Safeguard)** | AI-enabled scams, deepfakes targeting investors, and fraudulent trading apps. | **CDSL Scam Radar & AI Defense Bot** (`scam_radar.html`) uses multimodal vision AI and heuristic scoring to detect deepfake finfluencers, fake trading APKs, and fraudulent screenshots. |
+| **2. Informed Investing & Investor Behaviour** | Behavioral biases, FOMO, and high-risk F&O speculation without understanding risk. | **CyberRakshak Video Cases** (`cyber_rakshak/index.html`) and **Regulatory Video Archive** (`seekh_library.html`) surface official SEBI F&O loss disclosures (93% retail loss warning) and disciplined investing principles. |
+| **3. Financial Information, Risk & Returns** | Unverified "finfluencer" tips, guaranteed return claims, and unreliable advice. | **Scam Radar Heuristic Engine** flags guaranteed-return red flags, unregistered pooled UPIs, and guides users to verify SEBI registration on `sebi.gov.in`. |
+| **4. Investor Education & Financial Inclusion (Engage & Empower)** | Engaging youth, first-time investors, and senior citizens across languages and abilities. | **Bilingual English & Hindi UI** paired with **Female Web Speech API Voice Narration** across **Jagrukta Flashcards** (`jagrukta_cards/index.html`) and all modules. |
+| **5. Investor Protection & Regulatory Innovation (Fintech & Regtech)** | Strengthening retail safeguards and simplifying grievance escalation. | **Direct 1930 Golden Hour Protocol**, **SEBI SCORES 2.0**, **SMART ODR**, and **CDSL Demat Freeze** workflows integrated across modules. |
+
+---
+
+## Target Audience Matrices
 
 | Target Audience | Critical Vulnerabilities and Threat Exposure | Platform Defense Mechanism |
 | :--- | :--- | :--- |
-| **Students and Campus Youth** | Susceptibility to get-rich-quick schemes, gamified crypto tasks, unregulated social media tipsters, and high-leverage F&O options gambling. | Micro-compounding education, pump-and-dump mechanics breakdowns, and regulatory finfluencer verification. |
-| **First-Time Investors** | Inability to distinguish broker trading accounts from CDSL Demat custody, susceptibility to fake pre-IPO links, and unauthorized electronic transactions. | Depository vs. broker architectural visualization, CDSL CAS monthly audit protocols, and ASBA IPO mandate verification. |
-| **Senior Citizens and Retirees** | Psychological extortion via fake police/CBI video calls ("Digital Arrest"), lack of registered Demat nominees, and high risk of capital loss. | Three-step Emergency Panic Protocol (Hang Up, Notify Family, Dial 1930), Demat nomination impact analyzer, and high-contrast voice navigation. |
+| **Students and Campus Youth** | Get-rich-quick Telegram tips, unregistered finfluencer hype, fake trading apps, and high-leverage F&O gambling. | Pump-and-dump case breakdowns, SEBI F&O risk warnings, and gamified scam-detection drills. |
+| **First-Time Investors** | Confusing broker trading accounts with CDSL Demat custody, Demat T-PIN phishing, and fake pre-IPO allotments. | Demat vs. Trading clarity, CDSL CAS monthly audit protocols, e-DIS T-PIN hygiene, and ASBA IPO verification. |
+| **Senior Citizens and Retirees** | Psychological extortion via fake police/CBI video calls ("Digital Arrest") and un-nominated Demat portfolios. | Three-step Emergency Defense Protocol (Hang Up, Notify Family, Dial 1930), high-contrast voice narration, and official RBI/MHA alerts. |
 
 ---
 
 ## Platform Modules and Direct Access Links
 
-Nivesh Rakshak consists of six specialized defense modules. Each module is fully functional and accessible via its dedicated route:
+Nivesh Rakshak consists of six specialized defense modules. Each module is live and accessible via its dedicated route:
 
 ### 1. The Scammer's Call
-An interactive, scenario-based voice call simulator designed to train users against real-time social engineering attacks using audio synthesis and simulated conversational AI.
+An interactive, scenario-based voice call simulator designed to train users against real-time social engineering attacks using Tone.js audio synthesis and conversational AI.
 * **Scenarios Covered**:
   * Demat KYC suspension and fraudulent T-PIN solicitation
   * VIP pre-IPO allocation syndicates via malicious APK sideloading
   * Senior citizen "Digital Arrest" extortion by counterfeit law enforcement
   * Algorithmic trading bot subscriptions guaranteeing zero-risk profits
-* **Primary Value**: Hands-on behavioral resistance through simulated phone pressure.
 * **Direct Access**: [Launch The Scammer's Call](scam_call.html)
 
 ### 2. CDSL Investor Shield Quiz
-A ten-scenario regulatory certification assessment testing user mastery of depository safeguards and securities fraud defense.
+A ten-scenario regulatory certification assessment testing user mastery of depository safeguards, SEBI regulations, and securities fraud defense.
 * **Key Features**:
   * Real-time scoring with responsive audio cues
   * Citations of official SEBI and CDSL circulars for each scenario
   * Bilingual Web Speech API voice read-aloud for accessibility
-  * Downloadable and printable **CDSL Investor Shield Certification** upon completion
-* **Primary Value**: Quantitative readiness scoring and verifiable cyber competence.
+  * Downloadable and printable **NISM Ideathon 2026 Verified Shield Certificate** upon completion
 * **Direct Access**: [Launch CDSL Investor Shield Quiz](multilingual_quiz.html)
 
 ### 3. CyberRakshak Video Cases
@@ -69,7 +73,6 @@ An interactive multimedia case-study theater analyzing nine prevalent securities
   * Case 7: Consolidated Account Statement (CAS) Audit Protocols
   * Case 8: Illegal Telegram Pump-and-Dump Schemes
   * Case 9: Emergency Action: The 1930 Golden Hour and SEBI SCORES 2.0
-* **Primary Value**: Narrative-driven breakdown of technical and legal scam mechanics.
 * **Direct Access**: [Launch CyberRakshak Video Cases](cyber_rakshak/index.html)
 
 ### 4. Jagrukta Flashcards
@@ -79,16 +82,14 @@ Fifteen tactile, micro-learning cards breaking down complex capital market termi
   * Delivery Instruction Slips (DIS) vs. Electronic Delivery Instruction Slips (e-DIS)
   * Nomination compliance under SEBI circulars
   * Red flags of guaranteed return schemes
-* **Primary Value**: Low-cognitive-load learning with bilingual audio narration.
 * **Direct Access**: [Launch Jagrukta Flashcards](jagrukta_cards/index.html)
 
 ### 5. CDSL Scam Radar and AI Defense Bot
-A dual-mode threat detection system featuring automated heuristic analysis and multimodal vision AI capabilities.
+A dual-mode RegTech threat detection system featuring automated heuristic analysis and multimodal vision AI capabilities.
 * **Core Capabilities**:
-  * **Text Heuristic Scanner**: Evaluates pasted messages, WhatsApp tips, or SMS alerts across five risk parameters.
-  * **Multimodal Image Inspector**: Accepts uploaded screenshots of chat groups, trading terminals, and letters for optical character recognition and fraud detection.
-  * **AI Defense Assistant**: Interactive conversational assistant answering specific questions regarding Demat procedures, T-PIN security, and regulatory portals.
-* **Primary Value**: Rapid, on-demand triage of suspicious messages before an investor commits capital.
+  * **Text Heuristic Scanner**: Evaluates pasted messages, WhatsApp tips, or SMS alerts across five regulatory risk parameters.
+  * **Multimodal Image Inspector**: Accepts uploaded screenshots of chat groups, trading terminals, and notices for optical character recognition and fraud detection.
+  * **AI Defense Assistant**: Interactive conversational assistant answering questions regarding Demat procedures, finfluencer credibility, F&O risks, and regulatory portals.
 * **Direct Access**: [Launch CDSL Scam Radar and AI Bot](scam_radar.html)
 
 ### 6. Regulatory Video Archive
@@ -97,7 +98,6 @@ An institutional directive repository curating authentic investor protection com
   * **Emergency Defense Protocol Banner**: Prominent top banner with one-click links to the National Cyber Crime Helpline (`1930`), `cybercrime.gov.in`, and `scores.sebi.gov.in`.
   * **Multi-Dimensional Filters**: Filter directives by Regulatory Authority, Target Demographic, and Severity Level.
   * **Actionable Takeaways**: In-modal video playback with structured takeaways and female synthetic speech narration in English and Hindi.
-* **Primary Value**: Centralized, uncompromised access to official regulatory advisories without third-party advertisements or misinformation.
 * **Direct Access**: [Launch Regulatory Video Archive](seekh_library.html)
 
 ---
@@ -108,7 +108,7 @@ An institutional directive repository curating authentic investor protection com
 * **Typography**: Clean typographic hierarchy pairing `Chakra Petch` for structural headers and system metrics with `Inter` for body copy.
 * **Audio Engineering**: Procedural audio feedback synthesized directly via the Web Audio API and Tone.js, avoiding external asset latencies.
 * **Speech Accessibility**: Web Speech API synthesis configured strictly with female vocal profiles (`pitch = 1.15`) with male voice pattern exclusion for institutional consistency.
-* **Security & Push Protection**: API configurations are encoded to prevent credential exposure in public version control while supporting local environment variable overrides.
+* **Resilient Persistence**: Firebase Authentication & Firestore cloud sync with automatic 3-second offline/`localStorage` fallback so the platform works reliably even in low-connectivity environments.
 
 ---
 
@@ -143,15 +143,17 @@ An institutional directive repository curating authentic investor protection com
 ---
 
 ## Author and Project Lead
+
 * **Lead Developer and Sole Contributor**: Shree999751 ([@Shree999751](https://github.com/Shree999751))
 * **Contact**: sjshreyansh2004@gmail.com
-* **Submission**: CDSL Ideathon (Second Edition) - Investor Awareness and Cyber Defense
+* **Competition**: NISM Ideathon 2026 — National Institute of Securities Markets (NISM)
 
 ---
 
 ## Regulatory and Statutory References
 
-* **Central Depository Services (India) Limited (CDSL)**: Depository regulations, BO ID structures, and Investor Protection Fund guidelines ([cdslindia.com](https://www.cdslindia.com)).
-* **Securities and Exchange Board of India (SEBI)**: Investor grievance redressal, SCORES 2.0 portal, and intermediary registration registries ([sebi.gov.in](https://www.sebi.gov.in)).
-* **Reserve Bank of India (RBI)**: Digital arrest advisories and unauthorized electronic transaction liability frameworks ([rbi.org.in](https://www.rbi.org.in)).
-* **Indian Cyber Crime Coordination Centre (I4C, Ministry of Home Affairs)**: Citizen Financial Cyber Fraud Reporting System and National Helpline `1930` ([cybercrime.gov.in](https://www.cybercrime.gov.in)).
+* **National Institute of Securities Markets (NISM)**: Investor Education and NISM Ideathon 2026 ([nism.ac.in/ideathon](https://www.nism.ac.in/ideathon/))
+* **Securities and Exchange Board of India (SEBI)**: Investor grievance redressal, SCORES 2.0 portal, and intermediary registration registries ([sebi.gov.in](https://www.sebi.gov.in))
+* **Central Depository Services (India) Limited (CDSL)**: Depository regulations, BO ID structures, and Investor Protection Fund guidelines ([cdslindia.com](https://www.cdslindia.com))
+* **Reserve Bank of India (RBI)**: Digital arrest advisories and unauthorized electronic transaction liability frameworks ([rbi.org.in](https://www.rbi.org.in))
+* **Indian Cyber Crime Coordination Centre (I4C, Ministry of Home Affairs)**: Citizen Financial Cyber Fraud Reporting System and National Helpline `1930` ([cybercrime.gov.in](https://cybercrime.gov.in))
