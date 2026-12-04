@@ -5,12 +5,13 @@ import { getFirestore, doc, getDoc, collection, query, getDocs, limit, orderBy, 
 
 // --- Firebase Config ---
 const FIREBASE_CONFIG = {
-    apiKey: window.ENV_FIREBASE_KEY || [65,73,122,97,83,121,65,99,52,95,100,108,115,86,54,113,109,122,109,105,105,97,108,105,97,105,121,122,103,57,79,122,81,49,70,73,86,115,69].map(c => String.fromCharCode(c)).join(''),
-    authDomain: "surakshanetdei.firebaseapp.com",
-    projectId: "surakshanetdei",
-    storageBucket: "surakshanetdei.firebasestorage.app",
-    messagingSenderId: "140455865217",
-    appId: "1:140455865217:web:1f33162515bea371d1d680"
+    apiKey: window.ENV_FIREBASE_KEY || [65,73,122,97,83,121,66,77,49,82,107,79,100,82,75,54,106,70,51,74,49,107,104,85,79,67,71,68,84,112,77,117,106,83,73,45,67,67,77].map(c => String.fromCharCode(c)).join(''),
+    authDomain: "nivesh-rakshak.firebaseapp.com",
+    projectId: "nivesh-rakshak",
+    storageBucket: "nivesh-rakshak.firebasestorage.app",
+    messagingSenderId: "450530462881",
+    appId: "1:450530462881:web:2bd62ee1bd87aca51b74e0",
+    measurementId: "G-SS4KD1MNEK"
 };
 
 // --- Global State ---
